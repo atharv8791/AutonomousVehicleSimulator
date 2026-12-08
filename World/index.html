@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Autonomous Vehicle Simulator</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Application header -->
+
+    <header class="app-header">
+
+        <div>
+            <h1>Autonomous Vehicle Simulator</h1>
+            <p>Virtual World & Autonomous Navigation</p>
+        </div>
+
+        <a class="header-link" href="../index.html">
+            Highway Simulator
+        </a>
+
+    </header>
+
+    <div class="app-layout">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar">
+
+            <!-- Demonstration controls -->
+
+            <section class="control-section">
+
+                <h2>Quick Start</h2>
+
+                <button id="loadDemoButton">
+                    Load Demo World
+                </button>
+
+                <button id="runDemoButton"
+                        class="primary-button">
+                    Run Autonomous Demo
+                </button>
+
+                <div class="instructions">
+                    Explore a prebuilt city and watch
+                    the vehicle navigate automatically.
+                    Loading a demo replaces the current
+                    world, so save your changes first.
+                </div>
+
+            </section>
+
+            <!-- World editor -->
+
+            <section class="control-section">
+
+                <h2>World Editor</h2>
+
+                <button id="worldButton"
+                        class="primary-button">
+                    Generate World
+                </button>
+
+                <button id="clearButton">
+                    Clear Graph
+                </button>
+
+                <button id="resetViewButton">
+                    Reset View
+                </button>
+
+                <div class="instructions">
+                    Left Click: Add / Connect<br>
+                    Drag: Move Point<br>
+                    Right Click: Delete<br>
+                    Ctrl + Scroll: Zoom<br>
+                    Shift + Drag: Pan<br>
+                    Middle Mouse + Drag: Pan
+                </div>
+
+            </section>
+
+            <!-- Road markings -->
+
+            <section class="control-section">
+
+                <h2>Road Markings</h2>
+
+                <select id="markingSelect" disabled>
+
+                    <option value="none">
+                        Select Marking
+                    </option>
+
+                    <option value="stop">
+                        Stop Sign
+                    </option>
+
+                    <option value="crossing">
+                        Pedestrian Crossing
+                    </option>
+
+                    <option value="trafficLight">
+                        Traffic Light
+                    </option>
+
+                    <option value="start">
+                        Vehicle Start
+                    </option>
+
+                </select>
+
+                <button id="clearMarkingsButton" disabled>
+                    Clear Markings
+                </button>
+
+            </section>
+
+            <!-- Vehicle controls -->
+
+            <section class="control-section">
+
+                <h2>Vehicle Controls</h2>
+
+                <button id="driveButton" disabled>
+                    Start Driving
+                </button>
+
+                <div class="instructions">
+
+                    WASD / Arrow Keys: Drive<br>
+                    R: Reset Vehicle<br>
+                    C: Toggle Camera<br>
+                    Esc: Emergency Stop
+
+                </div>
+
+            </section>
+
+            <!-- Navigation controls -->
+
+            <section class="control-section">
+
+                <h2>Navigation</h2>
+
+                <button id="destinationButton">
+                    Set Destination
+                </button>
+
+                <button id="planRouteButton">
+                    Plan Route
+                </button>
+
+                <button id="clearRouteButton">
+                    Clear Route
+                </button>
+
+                <button id="autonomousButton"
+                        class="primary-button">
+                    Start Autonomous Driving
+                </button>
+
+            </section>
+
+            <!-- Storage controls -->
+
+            <section class="control-section">
+
+                <h2>World Storage</h2>
+
+                <div class="button-grid">
+
+                    <button id="saveButton">
+                        Save
+                    </button>
+
+                    <button id="loadButton">
+                        Load
+                    </button>
+
+                    <button id="exportButton">
+                        Export
+                    </button>
+
+                    <button id="importButton">
+                        Import
+                    </button>
+
+                </div>
+
+                <input
+                    type="file"
+                    id="importFile"
+                    accept=".json,application/json"
+                    hidden
+                >
+
+                <p id="storageStatus" class="status">
+                    World Storage: Ready
+                </p>
+
+            </section>
+
+        </aside>
+
+        <!-- Main workspace -->
+
+        <main class="workspace">
+
+            <div class="workspace-header">
+
+                <div>
+                    <h2>Simulation Environment</h2>
+
+                    <p>
+                        Design, navigate and test
+                        custom road networks.
+                    </p>
+                </div>
+
+                <span class="simulation-label">
+                    SIMULATION
+                </span>
+
+            </div>
+
+            <!-- World information -->
+
+            <div class="status-panel">
+
+                <p id="graphStatus">
+                    Points: 0 | Segments: 0
+                </p>
+
+                <p id="drivingStatus">
+                    Driving: Inactive
+                </p>
+
+                <p id="routeStatus">
+                    Navigation: No route selected
+                </p>
+
+                <p id="autonomousStatus">
+                    Autonomous: Inactive
+                </p>
+
+                <p id="trafficStatus">
+                    Traffic: Monitoring inactive
+                </p>
+
+            </div>
+
+            <!-- World canvas -->
+
+            <canvas id="worldCanvas"></canvas>
+
+            <!-- Telemetry dashboard is generated here -->
+
+        </main>
+
+    </div>
+
+    <footer>
+
+        Autonomous Vehicle Simulator |
+        Built with JavaScript and HTML5 Canvas
+
+    </footer>
+
+    <!-- Core classes -->
+
+    <script src="point.js"></script>
+    <script src="segment.js"></script>
+    <script src="graph.js"></script>
+    <script src="viewport.js"></script>
+    <script src="graphEditor.js"></script>
+    <script src="worldRenderer.js"></script>
+    <script src="building.js"></script>
+    <script src="tree.js"></script>
+    <script src="scenery.js"></script>
+    <script src="marking.js"></script>
+    <script src="markingEditor.js"></script>
+    <script src="worldStorage.js"></script>
+    <script src="worldCar.js"></script>
+    <script src="drivingController.js"></script>
+    <script src="routePlanner.js"></script>
+    <script src="autonomousController.js"></script>
+    <script src="trafficRules.js"></script>
+    <script src="telemetry.js"></script>
+    <script src="safetyMonitor.js"></script>
+
+    <!-- Main world -->
+
+    <script src="world.js"></script>
+
+    <!-- System interfaces -->
+
+    <script src="routeUI.js"></script>
+    <script src="autonomousUI.js"></script>
+    <script src="trafficUI.js"></script>
+    <script src="telemetryUI.js"></script>
+
+    <!-- Demonstration world -->
+
+    <script src="demoWorld.js"></script>
+
+</body>
+
+</html>

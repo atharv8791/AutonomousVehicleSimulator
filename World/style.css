@@ -1,0 +1,340 @@
+/* General styling */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #0f172a;
+    color: #e2e8f0;
+    font-family: Arial, sans-serif;
+}
+
+h1, h2, h3, p {
+    margin: 0;
+}
+
+button, select {
+    font-family: inherit;
+}
+
+
+/* Application header */
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 30px;
+    background-color: #111827;
+    border-bottom: 1px solid #334155;
+}
+
+.app-header h1 {
+    font-size: 25px;
+    color: #f8fafc;
+    margin-bottom: 6px;
+}
+
+.app-header p {
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+.header-link {
+    color: #38bdf8;
+    text-decoration: none;
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 13px;
+}
+
+.header-link:hover {
+    background-color: #334155;
+}
+
+
+/* Main application layout */
+
+.app-layout {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 24px;
+    padding: 24px;
+    max-width: 1600px;
+    margin: auto;
+}
+
+
+/* Sidebar */
+
+.sidebar {
+    background-color: #111827;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 16px;
+    align-self: start;
+}
+
+.control-section {
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #334155;
+}
+
+.control-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.control-section h2 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #94a3b8;
+    margin-bottom: 12px;
+}
+
+.control-section button,
+.control-section select {
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+
+/* Buttons */
+
+button, select {
+    background-color: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+button:hover,
+select:hover {
+    background-color: #334155;
+    border-color: #64748b;
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+.primary-button {
+    background-color: #0369a1;
+    border-color: #0284c7;
+    color: white;
+    font-weight: bold;
+}
+
+.primary-button:hover {
+    background-color: #0284c7;
+    border-color: #38bdf8;
+}
+
+button:disabled,
+select:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.button-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+
+/* Instructions */
+
+.instructions {
+    background-color: #0f172a;
+    color: #94a3b8;
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 11px;
+    line-height: 1.9;
+    margin-top: 6px;
+}
+
+.status {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #94a3b8;
+}
+
+
+/* Simulation workspace */
+
+.workspace {
+    min-width: 0;
+}
+
+.workspace-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.workspace-header h2 {
+    color: #f8fafc;
+    font-size: 21px;
+    margin-bottom: 6px;
+}
+
+.workspace-header p {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.simulation-label {
+    background-color: #1e293b;
+    color: #38bdf8;
+    border: 1px solid #334155;
+    padding: 7px 10px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    border-radius: 5px;
+}
+
+
+/* Status information */
+
+.status-panel {
+    background-color: #111827;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 16px;
+}
+
+.status-panel p {
+    font-size: 12px;
+    color: #94a3b8;
+    line-height: 1.8;
+}
+
+#graphStatus {
+    border-bottom: 1px solid #334155;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+}
+
+
+/* World canvas */
+
+#worldCanvas {
+    display: block;
+    background-color: #151b23;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    width: 100%;
+    height: auto;
+    cursor: crosshair;
+}
+
+
+/* Telemetry dashboard */
+
+#telemetryDashboard {
+    max-width: none !important;
+    width: 100%;
+    background-color: #111827 !important;
+    border-color: #334155 !important;
+    margin: 20px 0 !important;
+}
+
+#telemetryDashboard h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #f8fafc;
+}
+
+#telemetryDashboard h3 {
+    color: #cbd5e1;
+    font-size: 15px;
+    margin-top: 24px;
+    margin-bottom: 12px;
+}
+
+#telemetryDashboard p {
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 10px 0;
+}
+
+#telemetryDashboard button {
+    margin-bottom: 8px;
+}
+
+#emergencyButton:hover {
+    background-color: #dc2626 !important;
+}
+
+#speedCanvas {
+    display: block;
+    max-width: 100%;
+}
+
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 24px;
+    color: #64748b;
+    font-size: 12px;
+    border-top: 1px solid #334155;
+}
+
+
+/* Smaller screens */
+
+@media (max-width: 850px) {
+
+    .app-layout {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+
+    .sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .control-section {
+        margin-bottom: 0;
+    }
+
+    .app-header {
+        flex-wrap: wrap;
+        padding: 20px;
+    }
+
+    .app-header h1 {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .workspace-header {
+        flex-wrap: wrap;
+    }
+}

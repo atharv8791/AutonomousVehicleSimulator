@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Autonomous Vehicle Simulator</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <h1>Autonomous Vehicle Simulator</h1>
+
+    <p>
+        Arrow Keys: Drive |
+        M: Manual |
+        A: Autopilot |
+        N: Neural Network |
+        T: Train AI |
+        R: Restart
+    </p>
+
+    <p>
+        S: Save Brain |
+        L: Load Brain |
+        D: Delete Brain
+    </p>
+
+    <h3 id="mode">Driving Mode: Manual</h3>
+
+    <h3 id="status">Vehicle Status: Normal</h3>
+
+    <p id="trainingStatus">
+        AI Training: Press T to begin
+    </p>
+
+    <p id="storageStatus">
+        Brain Storage: Ready
+    </p>
+
+    <div class="simulation-container">
+
+        <canvas id="carCanvas"></canvas>
+
+        <canvas id="networkCanvas"></canvas>
+
+    </div>
+
+    <script src="utils.js"></script>
+    <script src="road.js"></script>
+    <script src="traffic.js"></script>
+    <script src="trafficManager.js"></script>
+    <script src="sensor.js"></script>
+    <script src="autopilot.js"></script>
+    <script src="network.js"></script>
+    <script src="neuralDriver.js"></script>
+    <script src="script.js"></script>
+    <script src="training.js"></script>
+    <script src="storage.js"></script>
+    <script src="visualizer.js"></script>
+
+</body>
+</html>
