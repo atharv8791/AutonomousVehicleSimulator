@@ -1,3 +1,4 @@
+
 <h1 align="center">
   Autonomous Vehicle Simulator
 </h1>
@@ -12,6 +13,15 @@
   <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
   <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3">
   <img src="https://img.shields.io/badge/Canvas_API-334155?style=for-the-badge" alt="Canvas API">
+</p>
+
+<p align="center">
+  <a href="https://atharv8791.github.io/AutonomousVehicleSimulator/">
+    <img src="https://img.shields.io/badge/Live_Demo-Highway_Simulator-2563EB?style=for-the-badge" alt="Highway Simulator">
+  </a>
+  <a href="https://atharv8791.github.io/AutonomousVehicleSimulator/World/index.html">
+    <img src="https://img.shields.io/badge/Live_Demo-Autonomous_World-16A34A?style=for-the-badge" alt="Autonomous World">
+  </a>
 </p>
 
 <p align="center">
@@ -255,8 +265,22 @@ for further analysis.
 | JSON | World serialization and data exchange |
 | LocalStorage | Persistent world and neural network storage |
 | CSV | Telemetry and event data export |
+| GitHub Pages | Web application hosting and deployment |
 
 ## Getting Started
+
+### Live Demo
+
+The simulator is hosted using GitHub Pages and can be accessed
+directly through a web browser without downloading or
+installing anything.
+
+| Environment | Launch |
+|---|---|
+| Highway Simulator | [Open Simulator](https://atharv8791.github.io/AutonomousVehicleSimulator/) |
+| Autonomous Virtual World | [Open Virtual World](https://atharv8791.github.io/AutonomousVehicleSimulator/World/index.html) |
+
+For the best experience, use a desktop or laptop browser.
 
 ### Prerequisites
 
@@ -268,9 +292,19 @@ dependencies are required.
 
 ### Running Locally
 
-1. Clone or download the repository.
-2. Open the project folder.
-3. Open `index.html` in your browser.
+Clone the repository:
+
+```bash
+git clone https://github.com/atharv8791/AutonomousVehicleSimulator.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd AutonomousVehicleSimulator
+```
+
+Open `index.html` in your browser.
 
 For the interactive virtual world, open `World/index.html`.
 
@@ -284,6 +318,17 @@ For the interactive virtual world, open `World/index.html`.
 You can also create your own environment, place traffic
 markings, select a destination, and generate a custom
 navigation route.
+
+### Neural Network Demonstration
+
+1. Open the highway simulator.
+2. Press `T` to train a neural network.
+3. Press `N` to activate neural network driving.
+4. Press `S` to save the trained network.
+5. Press `L` to load a previously saved network.
+
+Saved neural networks are stored locally in the browser.
+New visitors may need to train their own network.
 
 ## Controls
 
@@ -370,7 +415,14 @@ AutonomousVehicleSimulator/
 │   └── ...
 │
 ├── screenshots/
+│   ├── highway-simulator.png
+│   ├── graph-editor.png
+│   ├── virtual-world.png
+│   ├── route-planning.png
+│   ├── autonomous-driving.png
+│   └── telemetry-dashboard.png
 │
+├── .gitignore
 └── README.md
 ```
 
@@ -388,6 +440,7 @@ AutonomousVehicleSimulator/
 - [x] Telemetry and event logging
 - [x] Emergency stop and watchdog monitoring
 - [x] Prebuilt autonomous demonstration
+- [x] GitHub Pages deployment
 - [ ] Lane-level navigation
 - [ ] Multi-vehicle autonomous environments
 - [ ] Dynamic obstacle avoidance in custom worlds
